@@ -28,14 +28,142 @@
     "follow": "تابعونا",
     "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. (لا تُحتسب ضريبة القيمة المضافة وفقًا للمادة ١٩ من قانون ضريبة المبيعات الألماني.)",
     "vatIncluded": "جميع الأسعار تشمل ضريبة القيمة المضافة بنسبة {rate}٪، بالإضافة إلى تكاليف الشحن.",
-    "copyright": "© {year} {shopName}"
+    "copyright": "© {year} {shopName}",
+    "cookieSettings": "إعدادات ملفات تعريف الارتباط"
   },
   "Home": {
-    "shopNow": "تسوّق الآن"
+    "shopNow": "تسوّق الآن",
+    "featured": "مختارات لك",
+    "featuredAll": "عرض جميع المنتجات",
+    "season": {
+      "ramadan": "لرمضان",
+      "eid": "للعيد",
+      "other": "موسمي"
+    },
+    "newsletter": {
+      "title": "أخبار من البيت",
+      "text": "مجموعات جديدة وأفكار لرمضان ولحظات جميلة – مرتين في الشهر على الأكثر. يمكنك إلغاء الاشتراك في أي وقت.",
+      "emailLabel": "البريد الإلكتروني",
+      "submit": "اشترك",
+      "success": "اقتربنا! يرجى تأكيد اشتراكك عبر الرابط في الرسالة التي أرسلناها إليك للتو.",
+      "errorInvalid": "يرجى إدخال بريد إلكتروني صالح.",
+      "errorRateLimit": "محاولات كثيرة. يرجى المحاولة لاحقًا.",
+      "errorGeneric": "تعذّر ذلك للأسف. يرجى المحاولة لاحقًا.",
+      "privacy": "بالاشتراك، توافق على <link>سياسة الخصوصية</link>."
+    }
   },
   "NotFound": {
     "title": "الصفحة غير موجودة",
     "description": "هذه الصفحة غير موجودة (أو لم تعد موجودة).",
     "backHome": "العودة إلى الصفحة الرئيسية"
+  },
+  "Shop": {
+    "title": "جميع المنتجات",
+    "description": "زينة رمضان والعيد، فن الجدران وهدايا مخصّصة.",
+    "count": "{count, plural, =0 {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+    "empty": "لا توجد منتجات هنا حاليًا. عُد قريبًا.",
+    "sortLabel": "ترتيب",
+    "sortApply": "تطبيق",
+    "sort": {
+      "recommended": "مقترح",
+      "newest": "الأحدث أولًا",
+      "price-asc": "السعر تصاعديًا",
+      "price-desc": "السعر تنازليًا"
+    }
+  },
+  "Product": {
+    "from": "ابتداءً من {price}",
+    "regularPrice": "السعر الأصلي",
+    "salePrice": "سعر العرض",
+    "sale": "تخفيض",
+    "new": "جديد",
+    "personalized": "قابل للتخصيص",
+    "vatIncluded": "شامل ضريبة القيمة المضافة {rate}٪",
+    "plusShipping": "بالإضافة إلى <link>الشحن</link>",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "deliveryTime": "مدة التوصيل: {time}",
+    "shippingCost": "الشحن {price}، مجاني ابتداءً من {threshold}",
+    "shippingCostFlat": "الشحن {price}",
+    "variant": "النوع",
+    "quantity": "الكمية",
+    "decrease": "تقليل الكمية",
+    "increase": "زيادة الكمية",
+    "addToCart": "أضف إلى السلة",
+    "added": "تمت الإضافة إلى السلة",
+    "viewCart": "عرض السلة",
+    "soldOut": "نفدت الكمية",
+    "lowStock": "متبقٍ {count} فقط",
+    "personalizationTitle": "التخصيص",
+    "personalizationHint": "يرجى التحقق من الكتابة بدقة – نصنع القطعة تمامًا كما أدخلتها.",
+    "personalizedNoWithdrawal": "المنتجات المخصّصة مستثناة من حق الانسحاب (§ 312g Abs. 2 Nr. 1 BGB).",
+    "characters": "{count}/{max} حرفًا",
+    "required": "حقل إلزامي",
+    "optional": "اختياري",
+    "scriptArabic": "حروف عربية فقط",
+    "scriptLatin": "حروف لاتينية فقط",
+    "scriptBoth": "حروف لاتينية أو عربية",
+    "description": "الوصف",
+    "safety": "سلامة المنتج",
+    "manufacturer": "الشركة المصنّعة",
+    "responsiblePerson": "الشخص المسؤول في الاتحاد الأوروبي",
+    "safetyInfo": "إرشادات السلامة",
+    "gallery": "صور المنتج",
+    "showImage": "عرض الصورة {index}",
+    "imageOf": "الصورة {index} من {total}",
+    "breadcrumb": "مسار التنقل"
+  },
+  "Personalization": {
+    "errors": {
+      "required": "يرجى ملء هذا الحقل.",
+      "tooLong": "النص طويل جدًا.",
+      "arabicOnly": "يرجى استخدام الحروف العربية فقط.",
+      "latinOnly": "يرجى استخدام الحروف اللاتينية فقط.",
+      "invalidScript": "يرجى استخدام حروف من نوع واحد فقط (لاتينية أو عربية)."
+    }
+  },
+  "Cart": {
+    "title": "سلة التسوق",
+    "empty": "سلة التسوق فارغة.",
+    "continueShopping": "متابعة التسوق",
+    "loading": "جارٍ التحقق من السلة …",
+    "remove": "إزالة",
+    "removeItem": "إزالة {title}",
+    "lineTotal": "المجموع",
+    "unitPrice": "سعر الوحدة",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "shippingFree": "مجاني",
+    "total": "المجموع الكلي",
+    "vatIncluded": "يشمل ضريبة القيمة المضافة {rate}٪ ({amount})",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "freeShippingRemaining": "باقٍ {amount} للحصول على شحن مجاني.",
+    "freeShippingReached": "الشحن مجاني لطلبك.",
+    "issues": {
+      "unavailable": "لم يعد أحد المنتجات متوفرًا وتمت إزالته.",
+      "outOfStock": "نفدت كمية أحد المنتجات وتمت إزالته.",
+      "quantityReduced": "تم تعديل كمية أحد المنتجات وفق المخزون المتاح ({quantity}).",
+      "personalizationInvalid": "كانت بيانات أحد المنتجات المخصّصة غير صالحة وتمت إزالته. يرجى إضافته مجددًا."
+    },
+    "checkout": "إلى الدفع",
+    "checkoutSoon": "سيتم تفعيل الدفع في الخطوة التالية.",
+    "legalNotice": "تسري <terms>الشروط والأحكام</terms> و<withdrawal>سياسة الانسحاب</withdrawal> و<privacy>سياسة الخصوصية</privacy>.",
+    "error": "تعذّر التحقق من السلة. يرجى إعادة تحميل الصفحة."
+  },
+  "Legal": {
+    "impressum": "بيانات الناشر",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام العامة",
+    "withdrawal": "سياسة الانسحاب",
+    "shipping": "الشحن والدفع",
+    "germanOnly": "هذا النص متوفر باللغة الألمانية فقط. النسخة الألمانية هي المعتمدة."
+  },
+  "Consent": {
+    "title": "إعدادات الخصوصية",
+    "text": "نستخدم فقط التخزين الضروري تقنيًا، مثل سلة التسوق. لا نستخدم الخدمات الاختيارية كالإحصاءات إلا بموافقتك. المزيد في <link>سياسة الخصوصية</link>.",
+    "necessaryOnly": "الضروري فقط",
+    "acceptAll": "قبول الكل"
+  },
+  "Seo": {
+    "home": "زينة رمضان والعيد، فن الجدران والهدايا"
   }
 }

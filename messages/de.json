@@ -28,14 +28,142 @@
     "follow": "Folgen",
     "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
     "vatIncluded": "Alle Preise inkl. {rate} % MwSt., zzgl. Versandkosten.",
-    "copyright": "© {year} {shopName}"
+    "copyright": "© {year} {shopName}",
+    "cookieSettings": "Cookie-Einstellungen"
   },
   "Home": {
-    "shopNow": "Zum Shop"
+    "shopNow": "Zum Shop",
+    "featured": "Ausgewählt für dich",
+    "featuredAll": "Alle Produkte ansehen",
+    "season": {
+      "ramadan": "Für Ramadan",
+      "eid": "Für Eid",
+      "other": "Saisonal"
+    },
+    "newsletter": {
+      "title": "Neuigkeiten aus dem Heim",
+      "text": "Neue Kollektionen, Ramadan-Ideen und kleine Freuden – höchstens zweimal im Monat. Abmeldung jederzeit.",
+      "emailLabel": "E-Mail-Adresse",
+      "submit": "Anmelden",
+      "success": "Fast geschafft! Bitte bestätige deine Anmeldung über den Link in der E-Mail, die wir dir gerade geschickt haben.",
+      "errorInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "errorRateLimit": "Zu viele Versuche. Bitte versuche es später noch einmal.",
+      "errorGeneric": "Das hat leider nicht geklappt. Bitte versuche es später noch einmal.",
+      "privacy": "Mit der Anmeldung akzeptierst du unsere <link>Datenschutzerklärung</link>."
+    }
   },
   "NotFound": {
     "title": "Seite nicht gefunden",
     "description": "Diese Seite gibt es nicht (mehr).",
     "backHome": "Zur Startseite"
+  },
+  "Shop": {
+    "title": "Alle Produkte",
+    "description": "Ramadan- und Eid-Deko, Wandkunst und personalisierte Geschenke.",
+    "count": "{count, plural, =0 {Keine Produkte} one {# Produkt} other {# Produkte}}",
+    "empty": "Hier gibt es gerade keine Produkte. Schau bald wieder vorbei.",
+    "sortLabel": "Sortieren",
+    "sortApply": "Anwenden",
+    "sort": {
+      "recommended": "Empfohlen",
+      "newest": "Neueste zuerst",
+      "price-asc": "Preis aufsteigend",
+      "price-desc": "Preis absteigend"
+    }
+  },
+  "Product": {
+    "from": "ab {price}",
+    "regularPrice": "Regulärer Preis",
+    "salePrice": "Angebotspreis",
+    "sale": "Sale",
+    "new": "Neu",
+    "personalized": "Personalisierbar",
+    "vatIncluded": "inkl. {rate} % MwSt.",
+    "plusShipping": "zzgl. <link>Versand</link>",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "deliveryTime": "Lieferzeit: {time}",
+    "shippingCost": "Versand {price}, ab {threshold} kostenlos",
+    "shippingCostFlat": "Versand {price}",
+    "variant": "Ausführung",
+    "quantity": "Anzahl",
+    "decrease": "Anzahl verringern",
+    "increase": "Anzahl erhöhen",
+    "addToCart": "In den Warenkorb",
+    "added": "Zum Warenkorb hinzugefügt",
+    "viewCart": "Warenkorb ansehen",
+    "soldOut": "Ausverkauft",
+    "lowStock": "Nur noch {count} verfügbar",
+    "personalizationTitle": "Personalisierung",
+    "personalizationHint": "Bitte prüfe die Schreibweise genau – wir fertigen exakt nach deiner Eingabe.",
+    "personalizedNoWithdrawal": "Personalisierte Artikel sind vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB).",
+    "characters": "{count}/{max} Zeichen",
+    "required": "Pflichtfeld",
+    "optional": "optional",
+    "scriptArabic": "Nur arabische Buchstaben",
+    "scriptLatin": "Nur lateinische Buchstaben",
+    "scriptBoth": "Lateinische oder arabische Buchstaben",
+    "description": "Beschreibung",
+    "safety": "Produktsicherheit",
+    "manufacturer": "Hersteller",
+    "responsiblePerson": "Verantwortliche Person in der EU",
+    "safetyInfo": "Sicherheitshinweise",
+    "gallery": "Produktbilder",
+    "showImage": "Bild {index} anzeigen",
+    "imageOf": "Bild {index} von {total}",
+    "breadcrumb": "Brotkrümelnavigation"
+  },
+  "Personalization": {
+    "errors": {
+      "required": "Bitte ausfüllen.",
+      "tooLong": "Zu lang.",
+      "arabicOnly": "Bitte nur arabische Buchstaben verwenden.",
+      "latinOnly": "Bitte nur lateinische Buchstaben verwenden.",
+      "invalidScript": "Bitte nur Buchstaben einer Schrift verwenden (lateinisch oder arabisch)."
+    }
+  },
+  "Cart": {
+    "title": "Warenkorb",
+    "empty": "Dein Warenkorb ist leer.",
+    "continueShopping": "Weiter einkaufen",
+    "loading": "Warenkorb wird geprüft …",
+    "remove": "Entfernen",
+    "removeItem": "{title} entfernen",
+    "lineTotal": "Summe",
+    "unitPrice": "Einzelpreis",
+    "subtotal": "Zwischensumme",
+    "shipping": "Versand",
+    "shippingFree": "kostenlos",
+    "total": "Gesamtsumme",
+    "vatIncluded": "enthält {rate} % MwSt. ({amount})",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "freeShippingRemaining": "Noch {amount} bis zum kostenlosen Versand.",
+    "freeShippingReached": "Dein Versand ist kostenlos.",
+    "issues": {
+      "unavailable": "Ein Artikel ist nicht mehr verfügbar und wurde entfernt.",
+      "outOfStock": "Ein Artikel ist ausverkauft und wurde entfernt.",
+      "quantityReduced": "Die Menge eines Artikels wurde an den verfügbaren Bestand angepasst ({quantity}).",
+      "personalizationInvalid": "Ein personalisierter Artikel hatte ungültige Angaben und wurde entfernt. Bitte füge ihn erneut hinzu."
+    },
+    "checkout": "Zur Kasse",
+    "checkoutSoon": "Die Bezahlung wird im nächsten Schritt freigeschaltet.",
+    "legalNotice": "Es gelten unsere <terms>AGB</terms>, die <withdrawal>Widerrufsbelehrung</withdrawal> und die <privacy>Datenschutzerklärung</privacy>.",
+    "error": "Der Warenkorb konnte nicht geprüft werden. Bitte lade die Seite neu."
+  },
+  "Legal": {
+    "impressum": "Impressum",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Allgemeine Geschäftsbedingungen",
+    "withdrawal": "Widerrufsbelehrung",
+    "shipping": "Versand und Zahlung",
+    "germanOnly": "Dieser Text liegt nur auf Deutsch vor. Die deutsche Fassung ist maßgeblich."
+  },
+  "Consent": {
+    "title": "Datenschutz-Einstellungen",
+    "text": "Wir verwenden nur technisch notwendigen Speicher, z. B. für deinen Warenkorb. Optionale Dienste wie Statistik nutzen wir nur, wenn du einwilligst. Mehr in der <link>Datenschutzerklärung</link>.",
+    "necessaryOnly": "Nur notwendige",
+    "acceptAll": "Alle akzeptieren"
+  },
+  "Seo": {
+    "home": "Ramadan- & Eid-Deko, Wandkunst und Geschenke"
   }
 }

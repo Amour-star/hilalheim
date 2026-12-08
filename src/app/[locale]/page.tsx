@@ -1,20 +1,57 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
+import { NewsletterForm } from "@/components/home/newsletter-form";
+import { ProductGrid } from "@/components/shop/product-grid";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { getProductCards, type ProductCardData } from "@/lib/data/products";
 import { getPublicSettings } from "@/lib/data/settings";
 import { tr } from "@/lib/i18n-text";
+import { pageAlternates } from "@/lib/seo";
 import { publicImageUrl } from "@/lib/supabase/storage";
 
-// Milestone 1: hero + brand story from settings. Featured/seasonal sections follow in milestone 2.
+const FEATURED_LIMIT = 8;
+const SEASON_LIMIT = 4;
+const KNOWN_SEASONS = ["ramadan", "eid"] as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const [settings, t] = await Promise.all([getPublicSettings(), getTranslations("Seo")]);
+  return {
+    title: { absolute: `${settings.shop_name} – ${t("home")}` },
+    description: tr(settings.tagline, locale) || undefined,
+    alternates: await pageAlternates("/"),
+  };
+}
+
+/** Seasonal products (season_tag set and not "evergreen"), grouped by tag, Ramadan and Eid first. */
+function groupBySeason(products: ProductCardData[]) {
+  const groups = new Map<string, ProductCardData[]>();
+  for (const p of products) {
+    if (!p.seasonTag || p.seasonTag === "evergreen") continue;
+    groups.set(p.seasonTag, [...(groups.get(p.seasonTag) ?? []), p]);
+  }
+  const rank = (tag: string) => {
+    const i = KNOWN_SEASONS.indexOf(tag as (typeof KNOWN_SEASONS)[number]);
+    return i === -1 ? KNOWN_SEASONS.length : i;
+  };
+  return [...groups.entries()].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
+}
+
 export default async function HomePage() {
   const locale = await getLocale();
-  const [settings, t] = await Promise.all([getPublicSettings(), getTranslations("Home")]);
+  const [settings, products, t] = await Promise.all([getPublicSettings(), getProductCards(), getTranslations("Home")]);
   const heroImage = publicImageUrl(settings.hero_image_path);
   const heroTitle = tr(settings.hero_title, locale) || settings.shop_name;
   const heroSubtitle = tr(settings.hero_subtitle, locale);
   const storyTitle = tr(settings.brand_story_title, locale);
   const storyBody = tr(settings.brand_story_body, locale);
+
+  const featured = products.filter((p) => p.isFeatured).slice(0, FEATURED_LIMIT);
+  const seasons = groupBySeason(products);
+  const seasonTitle = (tag: string) =>
+    tag === "ramadan" ? t("season.ramadan") : tag === "eid" ? t("season.eid") : t("season.other");
 
   return (
     <>
@@ -46,6 +83,35 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {featured.length > 0 && (
+        <section aria-labelledby="featured-title" className="mx-auto max-w-6xl px-4 pb-20 md:px-6">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="featured-title" className="text-3xl">
+              {t("featured")}
+            </h2>
+            <Link href="/shop" className="rounded text-sm font-medium underline decoration-gold underline-offset-4">
+              {t("featuredAll")}
+            </Link>
+          </div>
+          <ProductGrid products={featured} vatMode={settings.vat_mode} vatRate={settings.vat_rate} />
+        </section>
+      )}
+
+      {seasons.map(([tag, items]) => (
+        <section key={tag} aria-labelledby={`season-${tag}`} className="border-t border-border">
+          <div className="mx-auto max-w-6xl px-4 py-16 md:px-6">
+            <h2 id={`season-${tag}`} className="mb-8 text-3xl">
+              {seasonTitle(tag)}
+            </h2>
+            <ProductGrid
+              products={items.slice(0, SEASON_LIMIT)}
+              vatMode={settings.vat_mode}
+              vatRate={settings.vat_rate}
+            />
+          </div>
+        </section>
+      ))}
+
       {(storyTitle || storyBody) && (
         <section className="bg-linen">
           <div className="mx-auto max-w-3xl px-4 py-20 text-center md:px-6">
@@ -54,6 +120,14 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <section aria-labelledby="newsletter-title" className="mx-auto max-w-xl px-4 py-20 md:px-6">
+        <h2 id="newsletter-title" className="text-3xl">
+          {t("newsletter.title")}
+        </h2>
+        <p className="mt-3 mb-6 text-night/80">{t("newsletter.text")}</p>
+        <NewsletterForm source="home" />
+      </section>
     </>
   );
 }

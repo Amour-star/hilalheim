@@ -14,6 +14,8 @@
   --color-linen: #faf7f2;
   --color-sage: #8a9a7b;
   --color-terracotta: #b5654a;
+  /* Terracotta mixed with night: same hue, enough contrast for white text (WCAG AA). */
+  --color-terracotta-deep: color-mix(in oklab, var(--color-terracotta) 78%, var(--color-night));
 
   /* Font variables are provided by next/font in the root layouts. */
   --font-sans: var(--font-dm-sans), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;

@@ -1,4 +1,3 @@
-import { ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -6,6 +5,7 @@ import type { Category } from "@/lib/data/categories";
 import type { PublicSettings } from "@/lib/data/settings";
 import { tr } from "@/lib/i18n-text";
 import { publicImageUrl } from "@/lib/supabase/storage";
+import { CartLink } from "@/components/cart/cart-link";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav, type NavItem } from "./mobile-nav";
 
@@ -56,13 +56,7 @@ export async function Header({ settings, categories }: { settings: PublicSetting
 
         <div className="ms-auto flex items-center gap-2">
           <LocaleSwitcher className="hidden md:flex" />
-          <Link
-            href="/warenkorb"
-            className="inline-flex size-11 items-center justify-center rounded-lg text-night hover:bg-sand"
-          >
-            <ShoppingBag aria-hidden className="size-6" />
-            <span className="sr-only">{t("cart")}</span>
-          </Link>
+          <CartLink />
         </div>
       </div>
     </header>

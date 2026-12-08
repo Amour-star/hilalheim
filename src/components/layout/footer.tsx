@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { ConsentSettingsButton } from "@/components/consent/consent-banner";
 import { Link } from "@/i18n/navigation";
 import type { PublicSettings } from "@/lib/data/settings";
 import { getCurrentYear } from "@/lib/data/time";
@@ -46,6 +47,9 @@ export async function Footer({ settings }: { settings: PublicSettings }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <ConsentSettingsButton label={t("cookieSettings")} />
+            </li>
           </ul>
         </div>
 

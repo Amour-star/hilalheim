@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { fontVariables } from "@/app/fonts";
+import { ConsentBanner } from "@/components/consent/consent-banner";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { Toaster } from "@/components/ui/sonner";
 import { getDirection, locales } from "@/i18n/config";
 import { getActiveCategories } from "@/lib/data/categories";
 import { getPublicSettings } from "@/lib/data/settings";
@@ -61,6 +63,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {children}
           </main>
           <Footer settings={settings} />
+          <ConsentBanner />
+          <Toaster position="bottom-center" />
         </NextIntlClientProvider>
       </body>
     </html>
