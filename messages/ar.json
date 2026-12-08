@@ -1,0 +1,41 @@
+{
+  "Common": {
+    "skipToContent": "انتقل إلى المحتوى",
+    "menu": "القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "openMenu": "فتح القائمة",
+    "mainNavigation": "التنقل الرئيسي",
+    "home": "الصفحة الرئيسية"
+  },
+  "Header": {
+    "shop": "المتجر",
+    "cart": "سلة التسوق",
+    "cartWithCount": "سلة التسوق، {count, plural, =0 {فارغة} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}"
+  },
+  "LocaleSwitcher": {
+    "label": "اللغة",
+    "de": "Deutsch",
+    "ar": "العربية"
+  },
+  "Footer": {
+    "legal": "معلومات قانونية",
+    "impressum": "بيانات الناشر",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام",
+    "withdrawal": "سياسة الانسحاب",
+    "shipping": "الشحن والدفع",
+    "contact": "تواصل معنا",
+    "follow": "تابعونا",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. (لا تُحتسب ضريبة القيمة المضافة وفقًا للمادة ١٩ من قانون ضريبة المبيعات الألماني.)",
+    "vatIncluded": "جميع الأسعار تشمل ضريبة القيمة المضافة بنسبة {rate}٪، بالإضافة إلى تكاليف الشحن.",
+    "copyright": "© {year} {shopName}"
+  },
+  "Home": {
+    "shopNow": "تسوّق الآن"
+  },
+  "NotFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "هذه الصفحة غير موجودة (أو لم تعد موجودة).",
+    "backHome": "العودة إلى الصفحة الرئيسية"
+  }
+}

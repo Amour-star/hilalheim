@@ -1,0 +1,41 @@
+{
+  "Common": {
+    "skipToContent": "Zum Inhalt springen",
+    "menu": "Menü",
+    "closeMenu": "Menü schließen",
+    "openMenu": "Menü öffnen",
+    "mainNavigation": "Hauptnavigation",
+    "home": "Startseite"
+  },
+  "Header": {
+    "shop": "Shop",
+    "cart": "Warenkorb",
+    "cartWithCount": "Warenkorb, {count, plural, =0 {leer} one {# Artikel} other {# Artikel}}"
+  },
+  "LocaleSwitcher": {
+    "label": "Sprache",
+    "de": "Deutsch",
+    "ar": "العربية"
+  },
+  "Footer": {
+    "legal": "Rechtliches",
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "withdrawal": "Widerrufsbelehrung",
+    "shipping": "Versand und Zahlung",
+    "contact": "Kontakt",
+    "follow": "Folgen",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "vatIncluded": "Alle Preise inkl. {rate} % MwSt., zzgl. Versandkosten.",
+    "copyright": "© {year} {shopName}"
+  },
+  "Home": {
+    "shopNow": "Zum Shop"
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Diese Seite gibt es nicht (mehr).",
+    "backHome": "Zur Startseite"
+  }
+}
