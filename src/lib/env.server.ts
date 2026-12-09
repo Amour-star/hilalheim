@@ -14,6 +14,11 @@ const serverSchema = z.object({
   EMAIL_FROM: z.string().optional(),
   /** "log" renders emails and logs them instead of sending (default outside production). */
   EMAIL_MODE: z.enum(["log", "send"]).optional(),
+  /** Outside production, EMAIL_MODE=send delivers every email to this address instead of the customer. */
+  EMAIL_TEST_RECIPIENT: z
+    .email()
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
   GELATO_ENABLED: booleanFlag,
   GELATO_API_KEY: z.string().optional(),
 });

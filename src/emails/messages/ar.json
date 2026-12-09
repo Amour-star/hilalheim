@@ -1,0 +1,46 @@
+{
+  "common": {
+    "greeting": "مرحبًا {name}،",
+    "greetingNoName": "مرحبًا،",
+    "signature": "مع أطيب التحيات\nفريق {shopName}",
+    "questions": "لديك سؤال؟ ما عليك سوى الرد على هذه الرسالة أو مراسلتنا على {email}.",
+    "legal": "بيانات الناشر",
+    "privacy": "سياسة الخصوصية"
+  },
+  "orderConfirmation": {
+    "subject": "طلبك {orderNumber} لدى {shopName}",
+    "preview": "شكرًا لطلبك {orderNumber}!",
+    "title": "شكرًا لطلبك!",
+    "intro": "استلمنا طلبك {orderNumber} وبدأنا العمل عليه. سترسل لك Stripe الفاتورة في رسالة منفصلة.",
+    "items": "منتجاتك",
+    "quantity": "الكمية",
+    "deliveryTime": "مدة التوصيل: {time}",
+    "personalization": "التخصيص",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "shippingFree": "مجاني",
+    "discount": "الخصم",
+    "total": "المجموع الكلي",
+    "vatIncluded": "ضريبة القيمة المضافة المشمولة ({rate}٪)",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "shippingAddress": "عنوان التوصيل",
+    "personalizedNote": "نصنع المنتجات المخصصة كما أدخلتها تمامًا. وهي مستثناة من حق الإلغاء (المادة 312g الفقرة 2 رقم 1 من القانون المدني الألماني).",
+    "withdrawal": "تجد المعلومات حول حق الإلغاء في سياسة الإلغاء لدينا: {url}"
+  },
+  "shippingConfirmation": {
+    "subject": "طلبك {orderNumber} في الطريق إليك",
+    "preview": "أخبار سارة: طلبك في الطريق إليك.",
+    "title": "طلبك في الطريق إليك",
+    "intro": "سلّمنا طلبك {orderNumber} إلى {carrier}.",
+    "tracking": "رقم الشحنة: {trackingNumber}",
+    "trackButton": "تتبّع الشحنة"
+  },
+  "newsletterConfirmation": {
+    "subject": "يرجى تأكيد اشتراكك لدى {shopName}",
+    "preview": "نقرة واحدة فقط لإتمام الاشتراك.",
+    "title": "أوشكت على الانتهاء",
+    "intro": "يرجى تأكيد رغبتك في تلقي النشرة الإخبارية من {shopName}.",
+    "button": "تأكيد الاشتراك",
+    "ignore": "لم تشترك؟ تجاهل هذه الرسالة ببساطة – لن تصلك رسائل أخرى."
+  }
+}

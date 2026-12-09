@@ -1,6 +1,23 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
+  graphql_public: {
+    Tables: {
+      [_ in never]: never;
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      graphql: { Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json }; Returns: Json };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
   public: {
     Tables: {
       audit_log: {
@@ -172,6 +189,7 @@ export type Database = {
       };
       newsletter_subscribers: {
         Row: {
+          confirm_sent_at: string | null;
           confirm_token_hash: string | null;
           confirmed_at: string | null;
           created_at: string;
@@ -183,6 +201,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          confirm_sent_at?: string | null;
           confirm_token_hash?: string | null;
           confirmed_at?: string | null;
           created_at?: string;
@@ -193,6 +212,7 @@ export type Database = {
           unsubscribed_at?: string | null;
         };
         Update: {
+          confirm_sent_at?: string | null;
           confirm_token_hash?: string | null;
           confirmed_at?: string | null;
           created_at?: string;
@@ -871,8 +891,16 @@ export type Database = {
     };
     Functions: {
       check_rate_limit: { Args: { p_key: string; p_limit: number; p_window_seconds: number }; Returns: boolean };
+      create_order_from_checkout: {
+        Args: { p_items: Json; p_order: Json };
+        Returns: {
+          created: boolean;
+          order_id: string;
+        }[];
+      };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_localized_text: { Args: { require_de?: boolean; value: Json }; Returns: boolean };
+      mark_order_paid: { Args: { p_order_id: string; p_payment_intent_id?: string }; Returns: boolean };
       next_order_number: { Args: Record<PropertyKey, never>; Returns: string };
       product_is_public: { Args: { p_product_id: string }; Returns: boolean };
       shop_today: { Args: Record<PropertyKey, never>; Returns: string };
@@ -984,6 +1012,9 @@ export type CompositeTypes<
     : never;
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },

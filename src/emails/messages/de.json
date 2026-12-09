@@ -1,0 +1,46 @@
+{
+  "common": {
+    "greeting": "Hallo {name},",
+    "greetingNoName": "Hallo,",
+    "signature": "Herzliche Grüße\nDein Team von {shopName}",
+    "questions": "Fragen? Antworte einfach auf diese E-Mail oder schreib uns an {email}.",
+    "legal": "Impressum",
+    "privacy": "Datenschutz"
+  },
+  "orderConfirmation": {
+    "subject": "Deine Bestellung {orderNumber} bei {shopName}",
+    "preview": "Danke für deine Bestellung {orderNumber}!",
+    "title": "Danke für deine Bestellung!",
+    "intro": "Wir haben deine Bestellung {orderNumber} erhalten und machen uns an die Arbeit. Die Rechnung schickt dir Stripe in einer eigenen E-Mail.",
+    "items": "Deine Artikel",
+    "quantity": "Menge",
+    "deliveryTime": "Lieferzeit: {time}",
+    "personalization": "Personalisierung",
+    "subtotal": "Zwischensumme",
+    "shipping": "Versand",
+    "shippingFree": "kostenlos",
+    "discount": "Rabatt",
+    "total": "Gesamtsumme",
+    "vatIncluded": "Enthaltene MwSt. ({rate} %)",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "shippingAddress": "Lieferadresse",
+    "personalizedNote": "Personalisierte Artikel fertigen wir genau nach deiner Eingabe. Sie sind vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB).",
+    "withdrawal": "Informationen zu deinem Widerrufsrecht findest du in unserer Widerrufsbelehrung: {url}"
+  },
+  "shippingConfirmation": {
+    "subject": "Deine Bestellung {orderNumber} ist unterwegs",
+    "preview": "Gute Nachrichten: Deine Bestellung ist unterwegs.",
+    "title": "Deine Bestellung ist unterwegs",
+    "intro": "Wir haben deine Bestellung {orderNumber} an {carrier} übergeben.",
+    "tracking": "Sendungsnummer: {trackingNumber}",
+    "trackButton": "Sendung verfolgen"
+  },
+  "newsletterConfirmation": {
+    "subject": "Bitte bestätige deine Anmeldung bei {shopName}",
+    "preview": "Nur noch ein Klick zur Anmeldung.",
+    "title": "Fast geschafft",
+    "intro": "Bitte bestätige, dass du den Newsletter von {shopName} erhalten möchtest.",
+    "button": "Anmeldung bestätigen",
+    "ignore": "Du hast dich nicht angemeldet? Dann ignoriere diese E-Mail einfach – du bekommst keine weiteren Nachrichten."
+  }
+}

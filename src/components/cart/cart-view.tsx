@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { CheckoutButton } from "@/components/cart/checkout-button";
 import { ProductPlaceholder } from "@/components/shop/product-placeholder";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,7 @@ export function CartView() {
 
   const [summary, setSummary] = useState<CartSummary | null>(null);
   const [failed, setFailed] = useState(false);
+  const [refreshToken, setRefreshToken] = useState(0);
   const [isPending, startTransition] = useTransition();
   const requestId = useRef(0);
   const key = useMemo(() => linesKey(lines), [lines]);
@@ -67,7 +69,7 @@ export function CartView() {
         if (current === requestId.current) setFailed(true);
       }
     });
-  }, [key, hydrated, replaceLines, t]);
+  }, [key, hydrated, refreshToken, replaceLines, t]);
 
   if (!hydrated || (lines.length > 0 && !summary && !failed)) {
     return (
@@ -237,11 +239,11 @@ export function CartView() {
             ),
           })}
         </p>
-        {/* Milestone 3: withdrawal checkbox for personalised items + "Zahlungspflichtig bestellen". */}
-        <Button size="lg" className="mt-4 h-12 w-full rounded-lg text-base" disabled>
-          {t("checkout")}
-        </Button>
-        <p className="mt-2 text-center text-xs text-night/60">{t("checkoutSoon")}</p>
+        <CheckoutButton
+          hasPersonalized={summary.lines.some((l) => l.isPersonalized)}
+          disabled={isPending}
+          onCartChanged={() => setRefreshToken((n) => n + 1)}
+        />
       </aside>
     </div>
   );

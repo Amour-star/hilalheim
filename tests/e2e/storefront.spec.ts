@@ -26,6 +26,11 @@ test.describe("shop & categories", () => {
 
   test("sorting by price reorders the list", async ({ page }) => {
     await page.goto("/shop");
+    // The select submits on change once React has hydrated it.
+    await page.waitForFunction(() => {
+      const select = document.querySelector('select[name="sort"]');
+      return Boolean(select && Object.keys(select).some((key) => key.startsWith("__reactProps")));
+    });
     await page.getByLabel("Sortieren").selectOption("price-asc");
     await expect(page).toHaveURL(/sort=price-asc/);
     const titles = page.locator("main ul > li h3");
@@ -189,7 +194,9 @@ test.describe("legal, consent & newsletter", () => {
   test("newsletter sign-up validates and confirms without revealing existing addresses", async ({ page }) => {
     await skipConsent(page);
     // A unique client IP per run keeps the rate limiter out of the way locally.
-    await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.${Date.now() % 255}.${Math.floor(Math.random() * 255)}.1` });
+    await page.setExtraHTTPHeaders({
+      "x-forwarded-for": `10.${Date.now() % 255}.${Math.floor(Math.random() * 255)}.1`,
+    });
     await page.goto("/");
     const email = page.getByLabel("E-Mail-Adresse");
     await email.fill("keine-adresse");

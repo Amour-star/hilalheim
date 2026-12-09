@@ -2,7 +2,12 @@
 
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
-import { isLocale } from "@/i18n/config";
+import { createElement } from "react";
+import { NewsletterConfirmationEmail, newsletterConfirmationSubject } from "@/emails/newsletter-confirmation";
+import { isLocale, type Locale } from "@/i18n/config";
+import { sendEmail } from "@/lib/email/send";
+import { getShopInfo } from "@/lib/email/shop";
+import { absoluteUrl } from "@/lib/seo";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -39,6 +44,7 @@ export async function subscribeNewsletter(_prev: NewsletterState, formData: Form
   const token = randomBytes(32).toString("base64url");
   const tokenHash = createHash("sha256").update(token).digest("hex");
   const supabase = createSupabaseAdminClient();
+  const sentAt = new Date().toISOString();
 
   const { data: existing, error: readError } = await supabase
     .from("newsletter_subscribers")
@@ -52,16 +58,62 @@ export async function subscribeNewsletter(_prev: NewsletterState, formData: Form
   const { error } = existing
     ? await supabase
         .from("newsletter_subscribers")
-        .update({ locale, source, confirm_token_hash: tokenHash, confirmed_at: null, unsubscribed_at: null })
+        .update({
+          locale,
+          source,
+          confirm_token_hash: tokenHash,
+          confirm_sent_at: sentAt,
+          confirmed_at: null,
+          unsubscribed_at: null,
+        })
         .eq("id", existing.id)
-    : await supabase.from("newsletter_subscribers").insert({ email, locale, source, confirm_token_hash: tokenHash });
+    : await supabase
+        .from("newsletter_subscribers")
+        .insert({ email, locale, source, confirm_token_hash: tokenHash, confirm_sent_at: sentAt });
   if (error) return { status: "error" };
 
-  // Milestone 3 sends the double opt-in email (React Email + Resend). Until then the
-  // confirmation token is only logged in development.
-  if (process.env.NODE_ENV !== "production") {
-    console.info(`[newsletter] confirmation token for ${email}: ${token}`);
-  }
+  const typedLocale = locale as Locale;
+  const { shop } = await getShopInfo(typedLocale);
+  const confirmUrl = `${absoluteUrl("/newsletter/bestaetigen", typedLocale)}?token=${token}`;
+  const data = { locale: typedLocale, confirmUrl, shop };
+  const sent = await sendEmail({
+    tag: "newsletter-confirmation",
+    to: email,
+    subject: newsletterConfirmationSubject(data),
+    react: createElement(NewsletterConfirmationEmail, { data }),
+  });
+  if (!sent.ok) return { status: "error" };
 
   return { status: "success" };
+}
+
+export type NewsletterConfirmState = { status: "idle" | "confirmed" | "invalid" };
+
+const CONFIRM_TOKEN_MAX_AGE_DAYS = 7;
+
+/**
+ * Confirms a double opt-in token. Triggered by a button on the confirmation page (not by the
+ * link itself), so mail scanners that open links cannot subscribe anyone.
+ */
+export async function confirmNewsletter(
+  _prev: NewsletterConfirmState,
+  formData: FormData,
+): Promise<NewsletterConfirmState> {
+  const token = z.string().min(20).max(100).safeParse(formData.get("token"));
+  if (!token.success) return { status: "invalid" };
+
+  const ip = await getClientIp();
+  if (!(await rateLimit(`newsletter-confirm:${ip}`, 20, 60 * 60))) return { status: "invalid" };
+
+  const tokenHash = createHash("sha256").update(token.data).digest("hex");
+  const minSentAt = new Date(Date.now() - CONFIRM_TOKEN_MAX_AGE_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  const { data, error } = await createSupabaseAdminClient()
+    .from("newsletter_subscribers")
+    .update({ confirmed_at: new Date().toISOString(), confirm_token_hash: null })
+    .eq("confirm_token_hash", tokenHash)
+    .gte("confirm_sent_at", minSentAt)
+    .is("unsubscribed_at", null)
+    .select("id");
+  if (error || !data || data.length === 0) return { status: "invalid" };
+  return { status: "confirmed" };
 }

@@ -110,7 +110,11 @@
     "gallery": "Produktbilder",
     "showImage": "Bild {index} anzeigen",
     "imageOf": "Bild {index} von {total}",
-    "breadcrumb": "Brotkrümelnavigation"
+    "breadcrumb": "Brotkrümelnavigation",
+    "preview": "Vorschau",
+    "previewNote": "Unverbindliche Vorschau – Druck in hoher Auflösung, Farben können leicht abweichen.",
+    "previewSampleArabic": "أمينة",
+    "previewSampleLatin": "Amina"
   },
   "Personalization": {
     "errors": {
@@ -144,8 +148,6 @@
       "quantityReduced": "Die Menge eines Artikels wurde an den verfügbaren Bestand angepasst ({quantity}).",
       "personalizationInvalid": "Ein personalisierter Artikel hatte ungültige Angaben und wurde entfernt. Bitte füge ihn erneut hinzu."
     },
-    "checkout": "Zur Kasse",
-    "checkoutSoon": "Die Bezahlung wird im nächsten Schritt freigeschaltet.",
     "legalNotice": "Es gelten unsere <terms>AGB</terms>, die <withdrawal>Widerrufsbelehrung</withdrawal> und die <privacy>Datenschutzerklärung</privacy>.",
     "error": "Der Warenkorb konnte nicht geprüft werden. Bitte lade die Seite neu."
   },
@@ -165,5 +167,45 @@
   },
   "Seo": {
     "home": "Ramadan- & Eid-Deko, Wandkunst und Geschenke"
+  },
+  "Checkout": {
+    "submit": "Zahlungspflichtig bestellen",
+    "redirecting": "Weiter zur Zahlung …",
+    "redirectNote": "Du wirst zur sicheren Zahlungsseite von Stripe weitergeleitet.",
+    "withdrawalWaiver": "Mir ist bekannt, dass personalisierte Artikel vom Widerrufsrecht ausgeschlossen sind (§ 312g Abs. 2 Nr. 1 BGB).",
+    "withdrawalWaiverRequired": "Bitte bestätige den Hinweis zu personalisierten Artikeln.",
+    "termsAcceptance": "Ich akzeptiere die [AGB]({url}) von Hilal & Heim.",
+    "kleinunternehmer": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
+    "personalization": "Personalisierung",
+    "errors": {
+      "invalid": "Der Warenkorb konnte nicht gelesen werden. Bitte lade die Seite neu.",
+      "empty": "Dein Warenkorb ist leer.",
+      "cartChanged": "Dein Warenkorb hat sich geändert. Bitte prüfe ihn noch einmal.",
+      "waiverRequired": "Bitte bestätige den Hinweis zu personalisierten Artikeln.",
+      "rateLimited": "Zu viele Versuche. Bitte warte ein paar Minuten.",
+      "unavailable": "Die Bezahlung ist gerade nicht möglich. Bitte versuche es später noch einmal."
+    },
+    "success": {
+      "title": "Vielen Dank für deine Bestellung!",
+      "text": "Deine Bestellnummer ist {orderNumber}. Eine Bestätigung ist unterwegs an deine E-Mail-Adresse.",
+      "pendingPayment": "Deine Bestellnummer ist {orderNumber}. Sobald deine Zahlung bestätigt ist, bekommst du eine E-Mail.",
+      "processing": "Wir bestätigen gerade deine Zahlung …",
+      "processingSlow": "Das dauert länger als gewohnt. Du bekommst eine E-Mail, sobald deine Bestellung bestätigt ist.",
+      "unknown": "Wir konnten diese Bestellung nicht finden. Wenn du bezahlt hast, bekommst du eine Bestätigung per E-Mail.",
+      "continue": "Weiter einkaufen"
+    },
+    "cancelled": {
+      "title": "Bezahlung abgebrochen",
+      "text": "Es wurde nichts berechnet. Dein Warenkorb ist noch da.",
+      "backToCart": "Zurück zum Warenkorb"
+    }
+  },
+  "NewsletterConfirm": {
+    "title": "Newsletter bestätigen",
+    "text": "Ein Klick noch: Bestätige, dass du unseren Newsletter erhalten möchtest.",
+    "button": "Anmeldung bestätigen",
+    "confirmed": "Danke! Deine Anmeldung ist bestätigt.",
+    "invalid": "Dieser Link ist ungültig oder abgelaufen. Bitte melde dich erneut an.",
+    "toShop": "Zum Shop"
   }
 }

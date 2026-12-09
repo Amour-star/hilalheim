@@ -17,6 +17,7 @@ import {
   type PersonalizationField,
 } from "@/lib/validation/personalization";
 import { useCartStore } from "@/stores/cart";
+import { NamePreview } from "./name-preview";
 import { Price } from "./price";
 import { QuantityStepper } from "./quantity-stepper";
 
@@ -199,6 +200,18 @@ export function ProductPurchase({
             })}
           </div>
           <p className="mt-4 text-xs text-night/70">{t("personalizedNoWithdrawal")}</p>
+          <div className="mt-6">
+            <p className="mb-2 text-sm font-semibold" aria-hidden>
+              {t("preview")}
+            </p>
+            <NamePreview
+              fields={fields}
+              values={values}
+              label={t("preview")}
+              note={t("previewNote")}
+              samples={{ arabic: t("previewSampleArabic"), latin: t("previewSampleLatin") }}
+            />
+          </div>
         </fieldset>
       )}
 
